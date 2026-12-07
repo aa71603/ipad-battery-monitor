@@ -46,7 +46,15 @@ def load_config(path=None):
     NIGHT_START = hm(CFG.get("night", {}).get("start", "00:00"))
     NIGHT_END = hm(CFG.get("night", {}).get("end", "07:30"))
     # 依 Jamf 使用者名稱（或裝置名稱）裡的代號分車
-    CARTS = [(c["prefix"].upper(), c["label"], c.get("kind", "student")) for c in CFG.get("carts", [])]
+    CARTS = [
+    (
+        c["prefix"].upper(),
+        c["label"],
+        c.get("kind", "student"),
+        re.compile(c["pattern"], re.IGNORECASE)
+    )
+    for c in CFG.get("carts", [])
+]
     OTHER = CFG.get("otherLabel", "其他")
     return CFG
 
@@ -139,11 +147,13 @@ def iso(t):
 
 def classify(username: str, name: str):
     for key in (username, name):
-        key = (key or "").upper()
-        for prefix, label, kind in CARTS:
-            if re.search(rf"(^|[-_]){re.escape(prefix)}[-_]", key):
-                m = re.search(r"-(\d+)\s*$", key)
-                return prefix, label, kind, (int(m.group(1)) if m else None)
+        key = key or ""
+        for prefix, label, kind, pattern in CARTS:
+            m = pattern.search(key)
+            if m:
+                slot = int(m.group(1))
+                return prefix, label, kind, slot
+
     return "OTHER", OTHER, "other", None
 
 
