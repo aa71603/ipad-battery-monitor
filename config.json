@@ -19,12 +19,11 @@
   "historyDays": 14,
   "_carts說明": "依 Jamf「使用者名稱」或「裝置名稱」裡的代號分車。prefix 要出現在名稱開頭或前後有 - _，例如 STU3-12、SMES-STU3-12；最後一段數字會當成車上的格號。kind：student 會列入待檢查與推播，teacher 只顯示。",
   "carts": [
-    { "prefix": "Black", "label": "黑", "kind": "student", "pattern": "^Black([0-9]+)-" },
-    { "prefix": "Blue", "label": "藍", "kind": "student", "pattern": "^Blue([0-9]+)-" },
-    { "prefix": "White", "label": "白", "kind": "student", "pattern": "^White([0-9]+)-" },
-    { "prefix": "Orange", "label": "橘", "kind": "student", "pattern": "^Orange([0-9]+)-" },
-    { "prefix": "Gold", "label": "金", "kind": "student", "pattern": "^Gold([0-9]+)-" },
-    { "prefix": "TEA", "label": "老師機", "kind": "teacher", "pattern": "(?:^|[-_])TEA(?:[-_]|$)" }
+    { "prefix": "Black", "label": "黑", "kind": "student", "pattern": "^Black([0-9]+)(?:Teacher)?-" },
+    { "prefix": "Blue", "label": "藍", "kind": "student", "pattern": "^Blue([0-9]+)(?:Teacher)?-" },
+    { "prefix": "White", "label": "白", "kind": "student", "pattern": "^White([0-9]+)(?:Teacher)?-" },
+    { "prefix": "Orange", "label": "橘", "kind": "student", "pattern": "^Orange([0-9]+)(?:Teacher)?-" },
+    { "prefix": "Gold", "label": "金", "kind": "student", "pattern": "^Gold([0-9]+)(?:Teacher)?-" }
   ],
   "otherLabel": "其他"
 }
