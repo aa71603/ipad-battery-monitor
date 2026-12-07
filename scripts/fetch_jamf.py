@@ -151,7 +151,7 @@ def classify(username: str, name: str):
         for prefix, label, kind, pattern in CARTS:
             m = pattern.search(key)
             if m:
-                slot = int(m.group(1))
+                slot = int(m.group(1)) if m.lastindex else None
                 return prefix, label, kind, slot
 
     return "OTHER", OTHER, "other", None
