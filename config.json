@@ -23,7 +23,7 @@
     { "prefix": "Blue", "label": "藍", "kind": "student", "pattern": "^Blue([0-9]+)-" },
     { "prefix": "White", "label": "白", "kind": "student", "pattern": "^White([0-9]+)-" },
     { "prefix": "Orange", "label": "橘", "kind": "student", "pattern": "^Orange([0-9]+)-" },
-    { "prefix": "Gold", "label": "金", "kind": "student", "pattern": "^Gold([0-9]+)-" }
+    { "prefix": "Gold", "label": "金", "kind": "student", "pattern": "^Gold([0-9]+)-" },
     { "prefix": "TEA", "label": "老師機", "kind": "teacher", "pattern": "(?:^|[-_])TEA(?:[-_]|$)" }
   ],
   "otherLabel": "其他"
